@@ -18,10 +18,13 @@ app.use(cookieParser());
 //cors
 app.use(
   cors({
-    origin: "http://localhost:5173",
-    methods: ["POST", "PUT", "GET", "DELETE", "PATCH"],
+    origin: [
+      "http://localhost:5173",
+      "https://compliance-analysis-view.vercel.app",
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
     credentials: true,
-  }),
+  })
 );
 // routes
 app.use("/api/auth", authrouter);

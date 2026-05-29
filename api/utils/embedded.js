@@ -16,6 +16,7 @@ export const genrateEmbedding = async (text) => {
     const response = await hf.featureExtraction({
       model: "sentence-transformers/all-MiniLM-L6-v2",
       inputs: text,
+       provider: "hf-inference",
     });
     return response
   } catch (error) {

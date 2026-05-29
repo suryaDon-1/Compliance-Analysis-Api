@@ -12,20 +12,34 @@ const reportSchema = new mongoose.Schema(
       ref: "Framework",
       required: true,
     },
-    reportText: {
+    summary: {
       type: String,
       required: true,
     },
     complianceScore: {
       type: Number,
-      default: 0, // AI estimated score
+      default: 0,
     },
+    recommendations: [String],
+
+    analysis: [
+      {
+        controlId: String,
+        title: String,
+        status: String,
+        score: Number,
+        reason: String,
+      },
+    ],
+
+    reportMarkdown: String,
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Auth",
+      required: true,
     },
   },
-  { timestamps: true }
+  {timestamps: true},
 );
 
 export const Report = mongoose.model("Report", reportSchema);

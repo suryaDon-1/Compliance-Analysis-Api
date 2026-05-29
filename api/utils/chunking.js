@@ -23,12 +23,14 @@ export const chunkFramework = (framework) => {
         frameworkName: framework.name,
         shortCode: framework.shortcode,
         isGeneralDescription: true,
+         productTypes: [], // no restriction
       },
     });
     return chunks;
   }
   // if the controls is found then
   // Iterate over every control and make it a dedicated chunk
+  // ap[plicable product set then goes with that value other vises set for all ]
   framework.controls.forEach((control) => {
     // We construct a rich text string that the AI will understand during semantic search
     const text = `Framework:${framework.name} (${framework.shortCode})
@@ -37,6 +39,12 @@ export const chunkFramework = (framework) => {
     Description: ${control.description || "N/A"}
     Risk Level: ${control.riskLevel}
     Mandatory: ${control.maindatory ? "Yes" : "No"}
+    Weight: ${control.weight}
+    Applicable Product Types: ${
+      control.productTypes && control.productTypes.length > 0
+        ? control.productTypes.join(", ")
+        : "All"
+    }
     Tags: ${control.tags && control.tags.length > 0 ? control.tags.join(", ") : "None"}
      `;
     chunks.push({
@@ -51,6 +59,9 @@ export const chunkFramework = (framework) => {
         controlTitle: control.title,
         riskLevel: control.riskLevel,
         isMandatory: control.maindatory,
+        weight: control.weight,
+        productTypes: control.productTypes || [], // <-- added for filtering
+        industries: control.industries || [], // <-- added for filtering
       },
     });
   });

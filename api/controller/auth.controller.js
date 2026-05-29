@@ -71,8 +71,8 @@ export const signin = async (req, res, next) => {
     res
       .cookie("token", token, {
         httpOnly: true,
-        sameSite: "strict",
-        secure: false,
+       sameSite: "none",
+  secure: true,
         maxAge: 24 * 60 * 60 * 1000,
       })
       .status(200)
@@ -110,9 +110,13 @@ export const getuser = async (req, res, next) => {
 // logout
 export const logout = async (req, res) => {
   try {
-    res.clearCookie("token").status(200).json({
-      message: "logout successfully",
-    });
+   res.clearCookie("token", {
+  httpOnly: true,
+  sameSite: "none",
+  secure: true,
+}).status(200).json({
+  message: "logout successfully",
+});
   } catch (error) {
     res.status(500).json({
       message: "interneal server error" + error,

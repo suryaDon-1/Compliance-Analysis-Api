@@ -105,6 +105,7 @@ export const getFramework = async (req, res, next) => {
       data: framework,
     });
   } catch (error) {
+    console.log(error);
     return res.status(500).json({
       message: error.message,
     });

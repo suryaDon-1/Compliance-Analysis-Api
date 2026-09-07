@@ -474,8 +474,8 @@ export const analyzeComplince = async (req, res, next) => {
 
     const chatCompletion = await groq.chat.completions.create({
       messages: [{ role: "user", content: prompt }],
-      model: "llama-3.3-70b-versatile",
-      temperature: 0.15,
+      model:  "openai/gpt-oss-120b",
+        temperature: 0.7,
       max_tokens: 4096,
       response_format: { type: "json_object" },
     });
